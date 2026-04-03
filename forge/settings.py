@@ -178,3 +178,8 @@ PAYMENT_VARIANTS = {
 # Supported payment methods (configure as needed)
 PAYMENT_VARIANTS_API = 'stripe'  # Default payment variant
 
+# Core API integration (local vertical-slice path)
+CORE_API_BASE_URL = os.environ.get('CORE_API_BASE_URL', 'http://localhost:8001')
+CORE_API_BEARER_TOKEN = os.environ.get('CORE_API_BEARER_TOKEN', '')
+CORE_API_TIMEOUT_SECONDS = int(os.environ.get('CORE_API_TIMEOUT_SECONDS', '10'))
+
