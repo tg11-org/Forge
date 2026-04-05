@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ instance.name }} - Instance Details{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="instance-detail-header">
+        <div>
+            <h1>{{ instance.name }}</h1>
+            <p class="breadcrumb">
+                <a href="{% url 'hosting:instances' %}">My Instances</a> &gt;
+                <span>{{ instance.name }}</span>
+            </p>
+        </div>
+        <span class="status-badge status-{{ instance.status }} large">
+            {{ instance.get_status_display }}
+        </span>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="detail-grid">
+        <!-- Left Column: Information -->
+        <div class="detail-column">
+            <!-- Basic Information -->
+            <div class="detail-card">
+                <h2>Basic Information</h2>
+                <table class="detail-table">
+                    <tr>
+                        <td class="label">Instance Name:</td>
+                        <td>{{ instance.name }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Status:</td>
+                        <td>{{ instance.get_status_display }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Plan:</td>
+                        <td>{{ instance.plan.name|default:"Custom Plan" }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Created:</td>
+                        <td>{{ instance.created_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Last Updated:</td>
+                        <td>{{ instance.updated_at|date:"M d, Y H:i" }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Network Information -->
+            <div class="detail-card">
+                <h2>Network Information</h2>
+                <table class="detail-table">
+                    <tr>
+                        <td class="label">IP Address:</td>
+                        <td class="monospace">{{ instance.ip_address|default:"Pending..." }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Public IP:</td>
+                        <td class="monospace">{{ instance.public_ip|default:"Not assigned" }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Hostname:</td>
+                        <td class="monospace">{{ instance.hostname|default:"Not configured" }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Resource Configuration -->
+            <div class="detail-card">
+                <h2>Resource Configuration</h2>
+                <table class="detail-table">
+                    <tr>
+                        <td class="label">CPU Cores:</td>
+                        <td>{{ instance.cpu_cores }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Memory:</td>
+                        <td>{{ instance.memory_gb }} GB RAM</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Storage:</td>
+                        <td>{{ instance.storage_gb }} GB</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Column: Usage & Actions -->
+        <div class="detail-column">
+            <!-- Usage Metrics -->
+            <div class="detail-card">
+                <h2>Current Usage</h2>
+                
+                <div class="metric">
+                    <div class="metric-header">
+                        <span class="metric-label">CPU Usage</span>
+                        <span class="metric-value">{{ instance.cpu_usage_percent|floatformat:1 }}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ instance.cpu_usage_percent|floatformat:0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span class="metric-label">Memory Usage</span>
+                        <span class="metric-value">{{ instance.memory_usage_percent|floatformat:1 }}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ instance.memory_usage_percent|floatformat:0 }}%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span class="metric-label">Storage Usage</span>
+                        <span class="metric-value">{{ instance.storage_used_gb|floatformat:1 }}GB / {{ instance.storage_gb }}GB</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {% widthratio instance.storage_used_gb instance.storage_gb 100 %}%"></div>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-header">
+                        <span class="metric-label">Bandwidth Usage</span>
+                        <span class="metric-value">{{ instance.bandwidth_used_gb|floatformat:2 }} GB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="detail-card">
+                <h2>Instance Actions</h2>
+                <form method="post" action="{% url 'hosting:instance_action' instance.id %}" class="action-form">
+                    {% csrf_token %}
+                    <div class="action-buttons">
+                        {% if instance.status != 'running' %}
+                        <button type="submit" name="action" value="start" class="btn btn-success">
+                            ▶ Start Instance
+                        </button>
+                        {% endif %}
+
+                        {% if instance.status == 'running' %}
+                        <button type="submit" name="action" value="stop" class="btn btn-warning">
+                            ⏸ Stop Instance
+                        </button>
+                        {% endif %}
+
+                        {% if instance.status in 'running stopped' %}
+                        <button type="submit" name="action" value="reboot" class="btn btn-info">
+                            ↻ Reboot Instance
+                        </button>
+                        {% endif %}
+
+                        {% if instance.status != 'terminating' %}
+                        <button type="submit" name="action" value="delete" class="btn btn-danger" 
+                                onclick="return confirm('Are you sure? This will terminate the instance.')">
+                            🗑 Terminate Instance
+                        </button>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+
+            <!-- Description -->
+            {% if instance.description %}
+            <div class="detail-card">
+                <h2>Description</h2>
+                <p>{{ instance.description }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.instance-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.instance-detail-header h1 {
+    margin: 0 0 10px 0;
+}
+
+.breadcrumb {
+    color: var(--text-color);
+    margin: 0;
+}
+
+.breadcrumb a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instance-detail-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+}
+
+.detail-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.detail-card h2 {
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--primary-color);
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-table tr:last-child {
+    border-bottom: none;
+}
+
+.detail-table td {
+    padding: 12px 0;
+}
+
+.detail-table td.label {
+    font-weight: 600;
+    color: var(--primary-color);
+    width: 40%;
+}
+
+.detail-table td.monospace {
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+body.dark-theme .detail-table td.monospace {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.metric {
+    margin-bottom: 20px;
+}
+
+.metric:last-child {
+    margin-bottom: 0;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.metric-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.metric-value {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 24px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+body.dark-theme .progress-bar {
+    background: rgba(255,255,255,0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding-right: 8px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.action-form {
+    margin-top: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-success {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #45a049;
+}
+
+.btn-warning {
+    background: #ff9800;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #e68900;
+}
+
+.btn-info {
+    background: #2196f3;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #0b7dda;
+}
+
+.btn-danger {
+    background: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #da190b;
+}
+
+.status-badge.large {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+</style>
+{% endblock %}

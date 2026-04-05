@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="auth-section">
+        <h2>Sign In</h2>
+
+        {% if form.errors %}
+            <div class="alert alert-warning">Invalid username or password.</div>
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <label for="id_username">Username</label>
+            {{ form.username }}
+
+            <label for="id_password">Password</label>
+            {{ form.password }}
+
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <p class="auth-meta">
+            No account yet? <a href="{% url 'accounts:signup' %}">Create one</a>
+        </p>
+    </section>
+</div>
+
+<style>
+.auth-section { max-width: 520px; margin: 2rem auto; }
+.auth-form { display: flex; flex-direction: column; gap: 0.7rem; }
+.auth-form input { padding: 0.65rem; border: 1px solid var(--border-color); border-radius: 6px; }
+.alert { padding: 0.7rem 0.9rem; border-radius: 6px; margin: 0.8rem 0; }
+.alert-warning { background: #fff3cd; color: #7a5c00; }
+.btn { border: 0; padding: 0.75rem 1rem; border-radius: 6px; cursor: pointer; }
+.btn-primary { background: var(--secondary-color); color: #fff; }
+.auth-meta { margin-top: 1rem; color: #666; }
+</style>
+{% endblock %}

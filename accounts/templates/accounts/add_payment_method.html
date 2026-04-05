@@ -2,118 +2,451 @@
 
 {% block title %}Add Payment Method - TG11 Forge{% endblock %}
 
-{% block content %}
-<div class="container">
-    <section class="add-payment-section">
-        <h2>Add Payment Method</h2>
-        <p class="lead">Securely add a payment method for future transactions</p>
-        
-        <div class="payment-form">
-            <p class="info-note">
-                <strong>Note:</strong> To enable payment processing, configure your Stripe API keys in the environment variables:
-            </p>
-            <ul class="setup-instructions">
-                <li><code>STRIPE_SECRET_KEY</code> - Your Stripe secret key</li>
-                <li><code>STRIPE_PUBLISHABLE_KEY</code> - Your Stripe publishable key</li>
-            </ul>
-            
-            <div class="stripe-element-placeholder">
-                <h3>Stripe Payment Element will appear here</h3>
-                <p>Once Stripe is configured, you'll be able to:</p>
-                <ul>
-                    <li>Add credit/debit cards</li>
-                    <li>Save Apple Pay for one-click checkout</li>
-                    <li>Add Google Pay</li>
-                    <li>Connect bank accounts</li>
-                    <li>Use Link for instant payments</li>
-                </ul>
-                
-                <p class="integration-info">
-                    The Stripe Payment Element automatically supports all available payment methods
-                    based on your Stripe account configuration and user's location.
-                </p>
-            </div>
-            
-            <div class="form-actions">
-                <a href="{% url 'accounts:payment_methods' %}" class="btn">Back to Payment Methods</a>
-            </div>
-        </div>
-    </section>
-</div>
-
+{% block extra_css %}
 <style>
 .add-payment-section {
-    padding: 2rem 0;
+    padding: 40px 0;
     max-width: 600px;
     margin: 0 auto;
 }
 
-.info-note {
-    background-color: #fff3cd;
-    padding: 1rem;
-    border-radius: 4px;
-    margin: 1rem 0;
-}
-
-.setup-instructions {
-    background-color: #f8f9fa;
-    padding: 1rem 1rem 1rem 2rem;
-    border-radius: 4px;
-    margin: 1rem 0;
-}
-
-.setup-instructions code {
-    background-color: #e9ecef;
-    padding: 0.2rem 0.4rem;
-    border-radius: 3px;
-    font-family: monospace;
-}
-
-.stripe-element-placeholder {
-    border: 2px dashed var(--border-color);
-    padding: 2rem;
+.payment-form {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    margin: 2rem 0;
-    text-align: center;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.stripe-element-placeholder h3 {
+.payment-form h2 {
     margin-top: 0;
-    color: var(--secondary-color);
+    color: var(--primary-color);
 }
 
-.stripe-element-placeholder ul {
-    text-align: left;
-    display: inline-block;
+.info-note {
+    background: rgba(76, 175, 80, 0.1);
+    border-left: 4px solid #4caf50;
+    padding: 15px;
+    border-radius: 4px;
+    margin: 20px 0;
+    color: var(--text-color);
 }
 
-.integration-info {
-    margin-top: 1.5rem;
-    font-style: italic;
-    color: #666;
+.pm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 14px;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.card-element {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-color);
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-checkbox input {
+    cursor: pointer;
+    width: auto;
+    margin: 0;
 }
 
 .form-actions {
-    margin-top: 2rem;
-    text-align: center;
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background-color: var(--secondary-color);
-    color: white;
-    text-decoration: none;
+    padding: 12px 25px;
+    border: none;
     border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.error-message {
+    background: #ffebee;
+    border: 1px solid #f44336;
+    border-radius: 4px;
+    padding: 12px;
+    color: #c62828;
+    margin: 15px 0;
+    display: none;
+}
+
+body.dark-theme .error-message {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: #f44336;
+    color: #ff6f6f;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.success-message {
+    background: #e8f5e9;
+    border: 1px solid #4caf50;
+    border-radius: 4px;
+    padding: 12px;
+    color: #2e7d32;
+    margin: 15px 0;
+    display: none;
+}
+
+body.dark-theme .success-message {
+    background: rgba(76, 175, 80, 0.1);
+    border-color: #4caf50;
+    color: #81c784;
+}
+
+.success-message.show {
+    display: block;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.spinner {
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading.show {
+    display: block;
+}
+
+.form-help {
+    font-size: 12px;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-top: 5px;
 }
 </style>
+{% endblock %}
 
-<!-- In production, you would include Stripe.js and implement the Payment Element -->
-<!--
+{% block content %}
+<div class="container">
+    <div class="add-payment-section">
+        <h2>Add Payment Method</h2>
+        <p class="lead">Securely add a card to your account</p>
+
+        <div class="payment-form">
+            <div class="info-note">
+                Test mode enabled. Use Stripe test card numbers and test emails.
+            </div>
+
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <form id="payment-form" class="pm-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="billing_name">Name on Card</label>
+                    <input
+                        type="text"
+                        id="billing_name"
+                        name="billing_name"
+                        placeholder="Jane Doe"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="billing_email">Billing Email</label>
+                    <input
+                        type="email"
+                        id="billing_email"
+                        name="billing_email"
+                        placeholder="jane@example.com"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="card-element">Card Details</label>
+                    <div id="card-element" class="card-element"></div>
+                    <div id="card-errors" role="alert" style="color: #fa755a; margin-top: 8px; font-size: 13px;"></div>
+                    <div class="form-help">
+                        Card details are processed by Stripe. We never store full card numbers.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <details>
+                        <summary style="cursor: pointer; color: var(--secondary-color); font-weight: 600;">
+                            Test Card Numbers (click to expand)
+                        </summary>
+                        <div style="margin-top: 12px; padding: 12px; background: rgba(0,0,0,0.05); border-radius: 4px;">
+                            <p style="margin: 0 0 8px 0;"><strong>Visa (success):</strong> <code style="background: rgba(0,0,0,0.1); padding: 2px 4px;">4242 4242 4242 4242</code></p>
+                            <p style="margin: 0 0 8px 0;"><strong>Visa (decline):</strong> <code style="background: rgba(0,0,0,0.1); padding: 2px 4px;">4000 0000 0000 0002</code></p>
+                            <p style="margin: 0;"><strong>Use any future date and any 3-digit CVC</strong></p>
+                        </div>
+                    </details>
+                </div>
+
+                <label class="form-checkbox">
+                    <input type="checkbox" name="set_default" id="set_default" checked />
+                    Set as default payment method
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        Save Payment Method
+                    </button>
+                    <a href="{% url 'accounts:payment_methods' %}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <a href="{% url 'accounts:payment_methods' %}" style="text-decoration: none; color: var(--secondary-color);">
+                    Back to Payment Methods
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
 <script src="https://js.stripe.com/v3/"></script>
 <script>
-const stripe = Stripe('{{ stripe_publishable_key }}');
-// Initialize Stripe Payment Element here
+(function() {
+    function initializePaymentForm() {
+        const stripeKey = '{{ stripe_publishable_key }}';
+        const form = document.getElementById('payment-form');
+        const cardMount = document.getElementById('card-element');
+
+        if (!stripeKey) {
+            showError('Stripe public key is missing. Please check configuration.');
+            return;
+        }
+
+        if (!form || !cardMount) {
+            return;
+        }
+
+        const stripe = Stripe(stripeKey);
+        const elements = stripe.elements();
+        const cardElement = elements.create('card', {
+            hidePostalCode: true,
+        });
+
+        let cardReady = false;
+
+        cardElement.on('ready', function() {
+            cardReady = true;
+        });
+
+        cardElement.on('change', function(event) {
+            const errorDiv = document.getElementById('card-errors');
+            if (!errorDiv) {
+                return;
+            }
+            if (event.error) {
+                errorDiv.textContent = event.error.message;
+                errorDiv.style.display = 'block';
+            } else {
+                errorDiv.textContent = '';
+                errorDiv.style.display = 'none';
+            }
+        });
+
+        cardElement.mount('#card-element');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const billingName = document.getElementById('billing_name').value.trim();
+            const billingEmail = document.getElementById('billing_email').value.trim();
+            const setDefault = document.getElementById('set_default').checked;
+
+            if (!billingName || !billingEmail) {
+                showError('Please fill in all fields.');
+                return;
+            }
+
+            if (!cardReady) {
+                showError('Card field is still loading. Please wait a moment and try again.');
+                return;
+            }
+
+            try {
+                showLoading(true);
+
+                const result = await stripe.createPaymentMethod({
+                    type: 'card',
+                    card: cardElement,
+                    billing_details: {
+                        name: billingName,
+                        email: billingEmail,
+                    }
+                });
+
+                if (result.error) {
+                    const raw = result.error.message || 'Card setup failed.';
+                    if (raw.toLowerCase().includes('specified element')) {
+                        showError('Stripe card field was not ready. Refresh the page and try again. If the Link button keeps failing, enter card details manually and retry.');
+                    } else {
+                        showError(raw);
+                    }
+                    showLoading(false);
+                    return;
+                }
+
+                const response = await fetch('{% url "accounts:add_payment_method" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    },
+                    body: JSON.stringify({
+                        payment_method_id: result.paymentMethod.id,
+                        set_default: setDefault,
+                    })
+                });
+
+                const payload = await response.json();
+
+                if (!response.ok) {
+                    showError(payload.error || 'Could not save payment method.');
+                    showLoading(false);
+                    return;
+                }
+
+                showSuccess('Payment method saved successfully. Redirecting...');
+                setTimeout(function() {
+                    window.location.href = '{% url "accounts:payment_methods" %}';
+                }, 1200);
+            } catch (error) {
+                showError(error.message || 'Unexpected error while saving payment method.');
+                showLoading(false);
+            }
+        });
+    }
+
+    function showError(message) {
+        const errorDiv = document.getElementById('error-message');
+        if (!errorDiv) {
+            return;
+        }
+        errorDiv.textContent = 'Error: ' + message;
+        errorDiv.classList.add('show');
+        setTimeout(function() {
+            errorDiv.classList.remove('show');
+        }, 7000);
+    }
+
+    function showSuccess(message) {
+        const successDiv = document.getElementById('success-message');
+        if (!successDiv) {
+            return;
+        }
+        successDiv.textContent = message;
+        successDiv.classList.add('show');
+    }
+
+    function showLoading(show) {
+        const loading = document.getElementById('loading');
+        const submitBtn = document.getElementById('submit-btn');
+        if (loading) {
+            loading.classList.toggle('show', show);
+        }
+        if (submitBtn) {
+            submitBtn.disabled = show;
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializePaymentForm);
+    } else {
+        initializePaymentForm();
+    }
+})();
 </script>
--->
 {% endblock %}

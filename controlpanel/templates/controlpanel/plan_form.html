@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Control Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0; max-width: 900px;">
+    <h2>{{ title }}</h2>
+    <p><a href="{% url 'controlpanel:plan_list' %}">Back to plans</a></p>
+
+    <form method="post" style="display: grid; gap: 12px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div>
+            <button type="submit">Save</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

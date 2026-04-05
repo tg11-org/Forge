@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Moderate Users - Control Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+    <h2>Moderate User Accounts</h2>
+    <p><a href="{% url 'controlpanel:dashboard' %}">Control Panel</a></p>
+
+    <form method="get" style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search users" />
+        <select name="active">
+            <option value="">Any status</option>
+            <option value="yes" {% if active == 'yes' %}selected{% endif %}>Active</option>
+            <option value="no" {% if active == 'no' %}selected{% endif %}>Inactive</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Username</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Email</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Active</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Staff</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user_obj in users %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.username }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.email|default:'-' }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.is_active }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.is_staff }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    <a href="{% url 'controlpanel:user_edit' user_obj.id %}">Edit</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 8px;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Instances - Control Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+    <h2>Manage Instances</h2>
+    <p><a href="{% url 'controlpanel:dashboard' %}">Control Panel</a></p>
+
+    <form method="get" style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by instance/user/core id" />
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Name</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">User</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Status</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Plan</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for instance in instances %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.name }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.user.username }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.get_status_display }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.plan.name|default:'-' }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    <a href="{% url 'controlpanel:instance_edit' instance.id %}">Edit</a>
+                    <form method="post" action="{% url 'controlpanel:instance_set_status' instance.id %}" style="display: inline; margin-left: 8px;">
+                        {% csrf_token %}
+                        <select name="status">
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}" {% if instance.status == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 8px;">No instances found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

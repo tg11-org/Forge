@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'pricing',
     'portfolio',
     'notes',
+    'controlpanel',
 ]
 
 MIDDLEWARE = [
@@ -163,8 +164,8 @@ PAYMENT_HOST = os.environ.get('PAYMENT_HOST', 'localhost:8000')
 PAYMENT_USES_SSL = os.environ.get('PAYMENT_USES_SSL', 'False').lower() == 'true'
 
 # Stripe Configuration
-STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
-STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', 'sk_test_51KH8a1LSHi4ggcM6n0s1gpMkFqau3yXcB2SJFY8iQbHJU9D9MrhbQVyTb2uPvf0IXCYy6MYXtJ1VYbodQWDQXT2N00bP0ZhdqD')
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', 'pk_test_51KH8a1LSHi4ggcM6mpuun2qW2z5Y3qL4gQRWTbJM5TPO7Uy9uB3DakcBlCwFnvFp8ai5sznQtyElW0Dheu8dWRBD00w3CwMOor')
 
 # Django-payments configuration
 PAYMENT_MODEL = 'accounts.Payment'

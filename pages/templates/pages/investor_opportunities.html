@@ -1,0 +1,414 @@
+{% extends 'base.html' %}
+
+{% block title %}Investment Opportunities - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="investors-hero">
+    <div class="container">
+        <h1>Investment Opportunities</h1>
+        <p class="hero-subtitle">Multiple ways to participate in TG11 Forge's growth</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="investor-nav">
+        <a href="{% url 'pages:investors' %}" class="nav-link">Overview</a>
+        <a href="{% url 'pages:investor_opportunities' %}" class="nav-link active">Investment Opportunities</a>
+        <a href="{% url 'pages:investor_contact' %}" class="nav-link">Contact Us</a>
+    </div>
+
+    <section class="opportunities-section">
+        <h2>Current Investment Rounds</h2>
+        <p>We're actively raising capital to accelerate growth and expand our market reach.</p>
+        
+        <div class="opportunity-cards">
+            <!-- Series B -->
+            <div class="opportunity-card featured">
+                <div class="card-badge">Featured</div>
+                <h3>Series B Funding Round</h3>
+                <div class="card-highlight">
+                    <span class="label">Target Raise:</span>
+                    <span class="value">$25M</span>
+                </div>
+                <div class="card-details">
+                    <p><strong>Valuation:</strong> $250M (new money)</p>
+                    <p><strong>Use of Funds:</strong></p>
+                    <ul>
+                        <li>Product Development & AI/ML Features</li>
+                        <li>Sales & Marketing Expansion</li>
+                        <li>International Market Entry</li>
+                        <li>Infrastructure & Operations</li>
+                    </ul>
+                    <p><strong>Timeline:</strong> Closing by Q2 2026</p>
+                </div>
+                <a href="{% url 'pages:investor_contact' %}" class="btn btn-primary">
+                    Express Interest
+                </a>
+            </div>
+
+            <!-- Secondary Opportunity -->
+            <div class="opportunity-card">
+                <h3>Secondary Share Purchase</h3>
+                <div class="card-highlight">
+                    <span class="label">Minimum Investment:</span>
+                    <span class="value">$500K</span>
+                </div>
+                <div class="card-details">
+                    <p><strong>Type:</strong> Existing shareholder buyout</p>
+                    <p><strong>Liquidity:</strong> Access to secondary markets</p>
+                    <p><strong>Terms:</strong> Same valuation as Series B</p>
+                    <p>Existing employees and investors divesting portions of their holdings at attractive terms.</p>
+                </div>
+                <a href="{% url 'pages:investor_contact' %}" class="btn btn-primary">
+                    Learn More
+                </a>
+            </div>
+
+            <!-- Corporate Partnership -->
+            <div class="opportunity-card">
+                <h3>Strategic Corporate Partnership</h3>
+                <div class="card-highlight">
+                    <span class="label">Partnership Size:</span>
+                    <span class="value">$5M - $15M</span>
+                </div>
+                <div class="card-details">
+                    <p><strong>Structure:</strong> JV, technology licensing, or strategic equity investment</p>
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>Preferred customer pricing & terms</li>
+                        <li>Board observation rights</li>
+                        <li>Technology integration opportunities</li>
+                        <li>Co-marketing initiatives</li>
+                    </ul>
+                </div>
+                <a href="{% url 'pages:investor_contact' %}" class="btn btn-primary">
+                    Discuss Partnership
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="investor-benefits">
+        <h2>Why Invest in TG11 Forge?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">📈</div>
+                <h4>Strong Growth Trajectory</h4>
+                <p>45% YoY growth with expanding margins and improving unit economics</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🏢</div>
+                <h4>Enterprise Market</h4>
+                <p>$100B+ addressable market in enterprise infrastructure with high switching costs</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🎯</div>
+                <h4>Clear Roadmap</h4>
+                <p>Defined path to profitability and multiple exit opportunities in the $500B+ cloud market</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🚀</div>
+                <h4>Experienced Team</h4>
+                <p>Leadership team from AWS, Google Cloud, Stripe, and other market leaders</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">💼</div>
+                <h4>Customer Traction</h4>
+                <p>500+ enterprise customers with 120% net revenue retention and growing demand</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🌍</div>
+                <h4>Global Expansion</h4>
+                <p>Significant whitespace in international markets with proven business model</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-items">
+            <div class="faq-item">
+                <h4>What is the minimum investment?</h4>
+                <p>For Series B: $100K minimum. We also offer opportunities for smaller checks through syndicates.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Will there be future funding rounds?</h4>
+                <p>Yes. We're planning Series C in 18-24 months based on growth milestones.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What are the terms and conditions?</h4>
+                <p>Standard Series B preferred stock terms including anti-dilution protection, liquidation preferences, and governance rights. Detailed term sheet available upon NDA.</p>
+            </div>
+            <div class="faq-item">
+                <h4>When is the expected exit?</h4>
+                <p>We're targeting IPO or strategic acquisition in 5-7 years. Earlier secondary market opportunities available for Series A investors.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can I visit your facilities?</h4>
+                <p>Absolutely! We regularly organize investor site visits to our data centers and headquarters.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="next-steps">
+        <h2>Next Steps</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Schedule a Meeting</h4>
+                <p>Contact our investor relations team to schedule initial discussions</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Receive Materials</h4>
+                <p>Get access to pitch deck, financial model, and due diligence materials under NDA</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Virtual or In-Person Demo</h4>
+                <p>Meet the team and see our platform in action</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Investment Decision</h4>
+                <p>Receive term sheet and proceed with legal agreement</p>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>Ready to Invest?</h3>
+            <p>Contact our investor relations team to get started.</p>
+            <a href="{% url 'pages:investor_contact' %}" class="btn btn-primary btn-large">
+                Contact Investor Relations
+            </a>
+        </div>
+    </section>
+</div>
+
+<style>
+.opportunities-section,
+.investor-benefits,
+.faq-section,
+.next-steps {
+    margin: 50px 0;
+}
+
+.opportunities-section h2,
+.investor-benefits h2,
+.faq-section h2,
+.next-steps h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    font-size: 32px;
+}
+
+.opportunity-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.opportunity-card {
+    background: var(--bg-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.opportunity-card.featured {
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 20px rgba(52, 152, 219, 0.2);
+    transform: scale(1.05);
+}
+
+.opportunity-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.card-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.opportunity-card h3 {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.card-highlight {
+    background: rgba(52, 152, 219, 0.1);
+    border-left: 4px solid var(--secondary-color);
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-highlight .label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.card-highlight .value {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.card-details {
+    margin-bottom: 20px;
+}
+
+.card-details p {
+    margin: 10px 0;
+    color: var(--text-color);
+}
+
+.card-details ul {
+    margin: 10px 0 10px 20px;
+    padding: 0;
+}
+
+.card-details li {
+    margin: 5px 0;
+    color: var(--text-color);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.benefit-item {
+    text-align: center;
+    padding: 25px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.benefit-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.benefit-item h4 {
+    margin: 15px 0;
+    color: var(--primary-color);
+}
+
+.benefit-item p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.faq-items {
+    margin-top: 30px;
+}
+
+.faq-item {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.faq-item h4 {
+    margin: 0 0 10px 0;
+    color: var(--secondary-color);
+}
+
+.faq-item p {
+    margin: 0;
+    color: var(--text-color);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.step {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.step h4 {
+    margin: 15px 0;
+    color: var(--primary-color);
+}
+
+.step p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.cta-box {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cta-box h3 {
+    margin: 0 0 10px 0;
+}
+
+.cta-box p {
+    margin: 0 0 20px 0;
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .opportunity-card.featured {
+        transform: scale(1);
+    }
+
+    .opportunity-cards,
+    .benefits-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
