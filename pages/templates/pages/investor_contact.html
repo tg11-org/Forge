@@ -1,0 +1,472 @@
+{% extends 'base.html' %}
+
+{% block title %}Investor Contact - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="investors-hero">
+    <div class="container">
+        <h1>Investor Relations</h1>
+        <p class="hero-subtitle">Get in touch with our investor relations team</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="investor-nav">
+        <a href="{% url 'pages:investors' %}" class="nav-link">Overview</a>
+        <a href="{% url 'pages:investor_opportunities' %}" class="nav-link">Investment Opportunities</a>
+        <a href="{% url 'pages:investor_contact' %}" class="nav-link active">Contact Us</a>
+    </div>
+
+    <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-section">
+            <h2>Send us a Message</h2>
+            <form method="post" class="contact-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="company" class="form-label">Company/Organization *</label>
+                    <input type="text" id="company" name="company" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role" class="form-label">Your Role/Title</label>
+                    <input type="text" id="role" name="role" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="inquiry_type" class="form-label">Inquiry Type *</label>
+                    <select id="inquiry_type" name="inquiry_type" class="form-input" required>
+                        <option value="">-- Select --</option>
+                        <option value="investment">Investment Opportunity</option>
+                        <option value="series_b">Series B Participation</option>
+                        <option value="secondary">Secondary Share Purchase</option>
+                        <option value="partnership">Strategic Partnership</option>
+                        <option value="data_request">Data Request / Due Diligence</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" class="form-label">Message *</label>
+                    <textarea id="message" name="message" class="form-textarea" rows="6" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-checkbox">
+                        <input type="checkbox" name="nda_agreement" required>
+                        I agree to receive sensitive information under NDA terms
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                    Send Inquiry
+                </button>
+            </form>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="contact-info-section">
+            <h2>Get in Touch</h2>
+
+            <div class="info-card">
+                <h4>Investor Relations Manager</h4>
+                <div class="contact-detail">
+                    <span class="label">Name:</span>
+                    <span class="value">Sarah Chen</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="label">Email:</span>
+                    <a href="mailto:sarah@tg11forge.com">sarah@tg11forge.com</a>
+                </div>
+                <div class="contact-detail">
+                    <span class="label">Phone:</span>
+                    <a href="tel:+1-555-0123">+1 (555) 012-3456</a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Investment Inquiries</h4>
+                <div class="contact-detail">
+                    <span class="label">Email:</span>
+                    <a href="mailto:investors@tg11forge.com">investors@tg11forge.com</a>
+                </div>
+                <div class="contact-detail">
+                    <span class="label">Phone:</span>
+                    <a href="tel:+1-555-0124">+1 (555) 012-4567</a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Office Address</h4>
+                <div class="contact-detail">
+                    <span class="value">
+                        TG11 Forge Headquarters<br>
+                        123 Innovation Drive<br>
+                        San Francisco, CA 94105<br>
+                        United States
+                    </span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Document Request</h4>
+                <p class="description">
+                    To request confidential materials, pitch deck, financial models, or other investor documents, 
+                    please use the form and select "Data Request / Due Diligence". We typically provide access within 
+                    24 hours after an NDA is signed.
+                </p>
+            </div>
+
+            <div class="info-card secondary">
+                <h4>Response Timeline</h4>
+                <p class="description">
+                    Our investor relations team typically responds to inquiries within 24-48 business hours. 
+                    For time-sensitive matters, please call directly.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <section class="team-section">
+        <h2>Investment Team</h2>
+        <p>Meet the people leading TG11 Forge's investor relations efforts.</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    SC
+                </div>
+                <h4>Sarah Chen</h4>
+                <p class="role">Head of Investor Relations</p>
+                <p class="bio">
+                    Previously VP of IR at CloudTech Systems. 10+ years leading investment rounds and 
+                    shareholder communications.
+                </p>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    JL
+                </div>
+                <h4>James Liu</h4>
+                <p class="role">Corporate Development Manager</p>
+                <p class="bio">
+                    Investment banker background with focus on technology sector. Manages strategic partnerships 
+                    and M&A.
+                </p>
+            </div>
+
+            <div class="team-member">
+                <div class="team-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    EM
+                </div>
+                <h4>Emma Martinez</h4>
+                <p class="role">Finance & Operations</p>
+                <p class="bio">
+                    CPA with 8 years in portfolio company finance. Manages investor data rooms and 
+                    financial communications.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-items">
+            <details class="faq-item">
+                <summary>How long does the investment process typically take?</summary>
+                <p>
+                    From initial contact to close: typically 4-8 weeks for committed investors. This includes 
+                    due diligence review, term sheet negotiation, and legal documentation.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I receive historical financial information?</summary>
+                <p>
+                    Yes, upon signing an NDA. We provide 3 years of audited financials and detailed 
+                    financial models with key metrics and assumptions.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What does the investment process look like?</summary>
+                <p>
+                    1) Initial conversation with IR team, 2) NDA & financial data room access, 
+                    3) Management presentations, 4) Due diligence review, 5) Term sheet, 
+                    6) Legal documentation, 7) Fund transfer and closing.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are there access to quarterly/annual investor updates?</summary>
+                <p>
+                    Yes, all investors receive quarterly earnings reports and annual shareholder updates 
+                    with performance metrics and forward-looking commentary.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I request a call with the CEO?</summary>
+                <p>
+                    For Series B lead investors and strategic partners, yes. We arrange CEO conversations 
+                    as part of the diligence process.
+                </p>
+            </details>
+        </div>
+    </section>
+</div>
+
+<style>
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-form-section h2,
+.contact-info-section h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.form-input,
+.form-textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.form-checkbox input {
+    cursor: pointer;
+}
+
+.info-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.info-card.secondary {
+    background: rgba(52, 152, 219, 0.05);
+    border-color: var(--secondary-color);
+}
+
+.info-card h4 {
+    margin: 0 0 15px 0;
+    color: var(--primary-color);
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.contact-detail .label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 12px;
+}
+
+.contact-detail .value,
+.contact-detail a {
+    color: var(--text-color);
+}
+
+.description {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.team-section {
+    margin: 60px 0;
+}
+
+.team-section h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.team-section > p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-color);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.team-member {
+    text-align: center;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.team-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.team-member h4 {
+    margin: 15px 0 5px 0;
+    color: var(--primary-color);
+}
+
+.team-member .role {
+    margin: 0 0 10px 0;
+    color: var(--secondary-color);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.team-member .bio {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.faq-section {
+    margin: 60px 0;
+}
+
+.faq-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.faq-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.faq-item summary {
+    font-weight: 600;
+    color: var(--primary-color);
+    user-select: none;
+}
+
+.faq-item summary:hover {
+    color: var(--secondary-color);
+}
+
+.faq-item p {
+    margin: 15px 0 0 0;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 16px;
+}
+</style>
+{% endblock %}

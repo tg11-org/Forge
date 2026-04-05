@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Control Panel - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+    <h2>Control Panel</h2>
+    <p>Staff-only workspace for operational management.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 30px 0;">
+        <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+            <h3 style="margin: 0 0 8px 0;">Plans</h3>
+            <p style="margin: 0;">Total: {{ plan_count }}</p>
+            <p style="margin: 4px 0 0 0;">Active: {{ active_plan_count }}</p>
+            <p style="margin-top: 10px;"><a href="{% url 'controlpanel:plan_list' %}">Manage plans</a></p>
+        </div>
+        <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+            <h3 style="margin: 0 0 8px 0;">Instances</h3>
+            <p style="margin: 0;">Total: {{ instance_count }}</p>
+            <p style="margin: 4px 0 0 0;">Non-terminated: {{ active_instance_count }}</p>
+            <p style="margin-top: 10px;"><a href="{% url 'controlpanel:instance_list' %}">Manage instances</a></p>
+        </div>
+        <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">
+            <h3 style="margin: 0 0 8px 0;">Users</h3>
+            <p style="margin: 0;">Total: {{ user_count }}</p>
+            <p style="margin: 4px 0 0 0;">Active: {{ active_user_count }}</p>
+            <p style="margin-top: 10px;"><a href="{% url 'controlpanel:user_list' %}">Moderate users</a></p>
+        </div>
+    </div>
+
+    <h3>Recent Instances</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Name</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">User</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Status</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Plan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for instance in recent_instances %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    <a href="{% url 'controlpanel:instance_edit' instance.id %}">{{ instance.name }}</a>
+                </td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.user.username }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.get_status_display }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ instance.plan.name|default:'-' }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding: 8px;">No instances found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Recent Users</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Username</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Email</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Joined</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user_obj in recent_users %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    <a href="{% url 'controlpanel:user_edit' user_obj.id %}">{{ user_obj.username }}</a>
+                </td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.email|default:'-' }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ user_obj.date_joined|date:'Y-m-d H:i' }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="padding: 8px;">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

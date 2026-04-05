@@ -30,18 +30,39 @@
                         <li><a href="{% url 'pricing:index' %}">Pricing</a></li>
                         <li><a href="{% url 'portfolio:list' %}">Portfolio</a></li>
                         <li><a href="{% url 'notes:list' %}">Blog</a></li>
+                        <li><a href="{% url 'pages:investors' %}">Investors</a></li>
                     </ul>
                 </nav>
                 
                 <div class="header-controls">
-                    <!-- Theme Picker Placeholder -->
+                    <div class="auth-controls">
+                        {% if request.user.is_authenticated %}
+                            <a href="{% url 'accounts:profile' %}">My Account</a>
+                            {% if request.user.is_staff or request.user.is_superuser %}
+                                <a href="{% url 'controlpanel:dashboard' %}">Control Panel</a>
+                            {% endif %}
+                            {% if request.user.instances.exists %}
+                                <a href="{% url 'hosting:instances' %}">My Instances</a>
+                            {% endif %}
+                            <a href="{% url 'accounts:logout' %}">Logout</a>
+                        {% else %}
+                            <a href="{% url 'accounts:login' %}">Login</a>
+                            <a href="{% url 'accounts:signup' %}">Sign Up</a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Theme Selector Dropdown -->
                     <div class="theme-picker">
-                        <button id="theme-toggle" aria-label="Toggle theme">
-                            <span class="theme-icon">🌓</span>
-                        </button>
+                        <select id="theme-selector" aria-label="Select theme">
+                            <option value="" selected>Light</option>
+                            <option value="dark-theme">Dark</option>
+                            <option value="high-contrast-theme">High Contrast</option>
+                            <option value="sepia-theme">Sepia</option>
+                            <option value="cyberpunk-theme">Cyberpunk</option>
+                        </select>
                     </div>
                     
-                    <!-- Dyslexia Toggle Placeholder -->
+                    <!-- Dyslexia Toggle -->
                     <div class="dyslexia-toggle">
                         <button id="dyslexia-toggle" aria-label="Toggle dyslexia-friendly font">
                             <span class="dyslexia-icon">Aa</span>
@@ -90,6 +111,7 @@
                     <ul>
                         <li><a href="{% url 'notes:list' %}">Blog</a></li>
                         <li><a href="{% url 'pricing:index' %}">Pricing</a></li>
+                        <li><a href="{% url 'pages:investors' %}">Investors</a></li>
                     </ul>
                 </div>
             </div>

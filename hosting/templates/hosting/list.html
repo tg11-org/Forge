@@ -7,6 +7,31 @@
     <section class="hosting-section">
         <h2>Hosting Solutions</h2>
         <p class="lead">Reliable and scalable hosting infrastructure</p>
+
+        {% if messages %}
+        <div class="messages" style="margin: 1rem 0;">
+            {% for message in messages %}
+            <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="hosting-card" style="margin-bottom: 1.5rem;">
+            <h3>Local Integration Test</h3>
+            <p>Trigger a Core instance create request to validate Forge -> Core -> Pulse flow.</p>
+            <form method="post" action="{% url 'hosting:provision_test' %}">
+                {% csrf_token %}
+                <p>
+                    <label for="plan_id">Plan ID</label><br>
+                    <input id="plan_id" name="plan_id" type="text" required>
+                </p>
+                <p>
+                    <label for="hostname">Hostname</label><br>
+                    <input id="hostname" name="hostname" type="text" required>
+                </p>
+                <button type="submit">Provision Test Instance</button>
+            </form>
+        </div>
         
         <div class="hosting-grid">
             <div class="hosting-card">

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="profile-section">
+        <h2>Profile</h2>
+
+        <div class="profile-card">
+            <p><strong>Username:</strong> {{ request.user.username }}</p>
+            <p><strong>Email:</strong> {{ request.user.email|default:'-' }}</p>
+            <p><strong>Company:</strong> {{ profile.company|default:'-' }}</p>
+            <p><strong>Phone:</strong> {{ profile.phone|default:'-' }}</p>
+        </div>
+
+        <div class="profile-actions">
+            <a class="btn btn-primary" href="{% url 'accounts:payment_methods' %}">Manage Payment Methods</a>
+            <a class="btn btn-secondary" href="{% url 'hosting:list' %}">Go to Hosting</a>
+        </div>
+    </section>
+</div>
+
+<style>
+.profile-section { max-width: 720px; margin: 2rem auto; }
+.profile-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem 1.2rem; }
+.profile-actions { margin-top: 1rem; display: flex; gap: 0.7rem; }
+.btn { display: inline-block; padding: 0.65rem 0.9rem; border-radius: 6px; text-decoration: none; }
+.btn-primary { background: var(--secondary-color); color: #fff; }
+.btn-secondary { background: #6c757d; color: #fff; }
+</style>
+{% endblock %}

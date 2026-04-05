@@ -10,20 +10,44 @@ body {
     --header-bg: #1a252f;
     --footer-bg: #1a252f;
     --border-color: #ddd;
+    --link-color: #0066cc;
+    --link-hover-color: #003d99;
+}
+
+/* Link Styling - Improved for all themes */
+a {
+    color: var(--link-color);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--link-hover-color);
+    text-decoration: underline;
+}
+
+a:visited {
+    color: var(--link-color);
 }
 
 /* Dark Theme */
 body.dark-theme {
     --primary-color: #ecf0f1;
-    --secondary-color: #3498db;
-    --accent-color: #e74c3c;
+    --secondary-color: #5dade2;
+    --accent-color: #f59e0b;
     --text-color: #ecf0f1;
-    --bg-color: #2c3e50;
-    --header-bg: #1a252f;
-    --footer-bg: #1a252f;
+    --bg-color: #1a1a2e;
+    --header-bg: #0f3460;
+    --footer-bg: #0f3460;
     --border-color: #34495e;
+    --link-color: #5dade2;
+    --link-hover-color: #85c1e9;
     background-color: var(--bg-color);
     color: var(--text-color);
+}
+
+body.dark-theme a:visited {
+    color: #a4b6e0;
 }
 
 /* High Contrast Theme */
@@ -36,11 +60,163 @@ body.high-contrast-theme {
     --header-bg: #000000;
     --footer-bg: #000000;
     --border-color: #000000;
+    --link-color: #0000ff;
+    --link-hover-color: #ff00ff;
     background-color: var(--bg-color);
     color: var(--text-color);
 }
 
 body.high-contrast-theme .site-header,
 body.high-contrast-theme .site-footer {
+    border: 3px solid var(--border-color);
+}
+
+body.high-contrast-theme a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Sepia Theme */
+body.sepia-theme {
+    --primary-color: #704214;
+    --secondary-color: #a0522d;
+    --accent-color: #d2691e;
+    --text-color: #3e2723;
+    --bg-color: #f5deb3;
+    --header-bg: #704214;
+    --footer-bg: #704214;
+    --border-color: #a0522d;
+    --link-color: #8b4513;
+    --link-hover-color: #a0522d;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    filter: sepia(0.3);
+}
+
+body.sepia-theme a:visited {
+    color: #654321;
+}
+
+/* Cyberpunk Theme */
+body.cyberpunk-theme {
+    --primary-color: #0ff;
+    --secondary-color: #f0f;
+    --accent-color: #ffff00;
+    --text-color: #0ff;
+    --bg-color: #0a0e27;
+    --header-bg: #000;
+    --footer-bg: #000;
+    --border-color: #0ff;
+    --link-color: #0ff;
+    --link-hover-color: #f0f;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px #0ff;
+}
+
+body.cyberpunk-theme h1, body.cyberpunk-theme h2, body.cyberpunk-theme h3 {
+    text-shadow: 0 0 15px #f0f, 0 0 10px #0ff;
+}
+
+body.cyberpunk-theme a {
+    text-shadow: 0 0 8px #0ff;
+    text-decoration: none;
+    border-bottom: 2px solid #f0f;
+}
+
+body.cyberpunk-theme a:hover {
+    text-shadow: 0 0 15px #f0f, 0 0 10px #0ff;
+    border-bottom: 2px solid #0ff;
+}
+
+/* Theme Selector Styling */
+#theme-selector {
+    padding: 8px 12px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     border: 2px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 20px;
+    padding-right: 36px;
+    min-width: 150px;
+    z-index: 100;
+}
+
+#theme-selector:hover {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+#theme-selector:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+body.dark-theme #theme-selector {
+    background-color: #34495e;
+    border-color: #5d6d7b;
+    color: #ecf0f1;
+}
+
+body.dark-theme #theme-selector:hover {
+    border-color: #5dade2;
+    box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.15);
+}
+
+body.cyberpunk-theme #theme-selector {
+    background-color: #000;
+    color: #0ff;
+    border: 2px solid #0ff;
+    text-shadow: 0 0 8px #0ff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+body.cyberpunk-theme #theme-selector:hover {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+    border-color: #f0f;
+}
+
+/* Dyslexia-Friendly Mode */
+body.dyslexia-mode {
+    font-family: 'OpenDyslexic', 'Arial', sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+    word-spacing: 0.2em;
+}
+
+body.dyslexia-mode p {
+    max-width: 65ch;
+}
+
+body.dyslexia-mode button {
+    font-family: 'OpenDyslexic', 'Arial', sans-serif;
+}
+
+/* Dyslexia Toggle Button Styling */
+#dyslexia-toggle {
+    padding: 6px 10px;
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+#dyslexia-toggle:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
 }

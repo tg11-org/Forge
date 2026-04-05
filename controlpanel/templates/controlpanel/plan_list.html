@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Plans - Control Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0;">
+    <h2>Manage Hosting Plans</h2>
+    <p>
+        <a href="{% url 'controlpanel:dashboard' %}">Control Panel</a>
+        | <a href="{% url 'controlpanel:plan_create' %}">Create New Plan</a>
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Name</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">CPU</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">RAM</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Price</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Status</th>
+                <th style="text-align: left; border-bottom: 1px solid var(--border-color); padding: 8px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for plan in plans %}
+            <tr>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ plan.name }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ plan.cpu }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ plan.ram }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">{{ plan.price_monthly|default:'-' }}</td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    {% if plan.is_active %}Active{% else %}Inactive{% endif %}
+                    {% if plan.is_featured %} | Featured{% endif %}
+                </td>
+                <td style="padding: 8px; border-bottom: 1px solid var(--border-color);">
+                    <a href="{% url 'controlpanel:plan_edit' plan.id %}">Edit</a>
+                    <form method="post" action="{% url 'controlpanel:plan_toggle_active' plan.id %}" style="display: inline; margin-left: 8px;">
+                        {% csrf_token %}
+                        <button type="submit">Toggle Active</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="padding: 8px;">No plans available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

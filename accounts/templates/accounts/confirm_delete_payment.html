@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Remove Payment Method - TG11 Forge{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="delete-section">
+        <h2>Remove Payment Method</h2>
+        <p>Are you sure you want to remove this payment method?</p>
+
+        <div class="method-card">
+            <p><strong>Type:</strong> {{ method.get_payment_type_display }}</p>
+            <p><strong>Brand:</strong> {{ method.card_brand|default:'-' }}</p>
+            <p><strong>Last 4:</strong> {{ method.card_last4|default:'-' }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Remove</button>
+            <a href="{% url 'accounts:payment_methods' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </section>
+</div>
+
+<style>
+.delete-section { max-width: 620px; margin: 2rem auto; }
+.method-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.9rem 1rem; margin: 1rem 0; }
+.btn { display: inline-block; padding: 0.65rem 0.9rem; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; }
+.btn-danger { background: #c0392b; color: #fff; }
+.btn-secondary { background: #6c757d; color: #fff; }
+</style>
+{% endblock %}

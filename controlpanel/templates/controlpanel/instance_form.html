@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Instance - Control Panel{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 30px 0; max-width: 900px;">
+    <h2>Edit Instance: {{ instance.name }}</h2>
+    <p><a href="{% url 'controlpanel:instance_list' %}">Back to instances</a></p>
+
+    <form method="post" style="display: grid; gap: 12px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div>
+            <button type="submit">Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
